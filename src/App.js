@@ -7,7 +7,15 @@ export const initState = {
 }
 
 function counterReducer(state, action) {
-    return state;
+    console.log(state, action);
+    switch (action.type) {
+        case "UPDATE_SIZE":
+            return {count: action.payload.number}
+        case "RESET":
+            return {count: 0}
+        default:
+            return state;
+    }
 }
 
 function App() {
@@ -23,8 +31,8 @@ function App() {
             {/*<Counter />*/}
             <CounterContext.Provider value={{
                 //声明的地方
-                state : state,
-                dispatch : dispatch
+                state: state,
+                dispatch: dispatch
             }}>
                 <MultipleCounter/>
             </CounterContext.Provider>
