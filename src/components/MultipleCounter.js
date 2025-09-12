@@ -4,8 +4,9 @@ import {CounterGroup} from "./CounterGroup";
 import {CounterContext} from "../App";
 
 export function MultipleCounter() {
-    const { count } = useContext(CounterContext);
-    const [counterSize, setCounterSize] = useState(count);
+    //使用的地方
+    const { state,dispatch } = useContext(CounterContext);
+    const [counterSize, setCounterSize] = useState(state.count);
     return <div>
         <CounterGroupGenerator counterSize={counterSize}
                                onUpdateSize={setCounterSize}/>
