@@ -1,7 +1,8 @@
-import {useState} from "react";
+import {useContext, useState} from "react";
+import {CounterContext} from "../App";
 
 export function Counter() {
-
+    const {count} = useContext(CounterContext)
     const [num, setNum] = useState(2);
 
     function add() {
