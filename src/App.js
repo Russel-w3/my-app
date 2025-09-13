@@ -13,7 +13,7 @@ function App() {
     const [state, dispatch] = useReducer(todoReducer, initState);
     return (
         <div>
-            <h1>Todo List</h1>
+            <h2>Todo List</h2>
             <TodoContext.Provider value={{state, dispatch}}>
                 <TodoGroup/>
             </TodoContext.Provider>
