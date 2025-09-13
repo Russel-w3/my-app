@@ -11,7 +11,7 @@ export function TodoGroup() {
 
         dispatch({
             type: "ADD_TODO",
-            payload: { text: inputValue }
+            payload: {text: inputValue}
         });
 
         setInputValue("");
@@ -21,20 +21,40 @@ export function TodoGroup() {
         setInputValue(e.target.value);
     };
 
+    if (state.length === 0) {
+        return (
+            <div className="no-todos">
+                Add the things you need to do today...
+                <div className="input-group">
+                    <input
+                        type="text"
+                        value={inputValue}
+                        onChange={handleInputChange}
+                    />
+
+                    <button className="add-btn" onClick={handleAdd}>
+                        add
+                    </button>
+                </div>
+            </div>
+
+        );
+    }
+
     return <div>
         {
             state.map((item, index) => {
                 return <TodoItem todo={item} key={index}/>
             })
         }
-        <div className= "input-group">
+        <div className="input-group">
             <input
                 type="text"
                 value={inputValue}
                 onChange={handleInputChange}
             />
 
-            <button className="add-btn" onClick={handleAdd} >
+            <button className="add-btn" onClick={handleAdd}>
                 add
             </button>
         </div>
