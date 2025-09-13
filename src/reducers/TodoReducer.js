@@ -15,6 +15,15 @@ export function todoReducer(state, action) {
 
                 return value
             })
+        case "ADD_TODO":
+            return [
+                ...state,
+                {
+                    id: Date.now(),
+                    text: action.payload.text,
+                    done: false,
+                },
+            ];
         default:
             return state;
     }
