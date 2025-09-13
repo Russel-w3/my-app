@@ -1,13 +1,31 @@
+.todo-parent {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
 .todo-item {
     width: 320px;
     padding: 16px;
     border: 1px solid rgba(4, 10, 111, 0.44);
     margin-top: 20px;
     text-align: center;
+    box-sizing: border-box;
 }
 
 .todo-item .todo-done {
     text-decoration: line-through;
+    color: #888;
+}
+
+.delete-btn {
+    border: 1px solid black;
+    font-size: 12px;
+    height: 24px;
+    line-height: 24px;
+    margin-left: 8px;
+    margin-top: 16px;
 }
 
 .input-group input {
@@ -37,3 +55,4 @@
     border: none;
     font-size: 20px;
 }
+
