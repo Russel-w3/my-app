@@ -22,20 +22,21 @@ export function TodoGroup() {
     };
 
     return <div>
-            <div>
-                <input
-                    type="text"
-                    value={inputValue}
-                    onChange={handleInputChange}
-                />
-                <button onClick={handleAdd}>
-                    add
-                </button>
-            </div>
-            {
-                state.map((item, index) => {
-                    return <TodoItem todo={item} key={index}/>
-                })
-            }
-        </div>
+        {
+            state.map((item, index) => {
+                return <TodoItem todo={item} key={index}/>
+            })
         }
+        <div className= "input-group">
+            <input
+                type="text"
+                value={inputValue}
+                onChange={handleInputChange}
+            />
+
+            <button className="add-btn" onClick={handleAdd} >
+                add
+            </button>
+        </div>
+    </div>
+}

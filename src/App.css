@@ -9,3 +9,31 @@
 .todo-item .todo-done {
     text-decoration: line-through;
 }
+
+.input-group input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.input-group {
+    display: flex;
+    width: 400px;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    padding: 10px;
+    border: 1px solid black;
+    font-size: 12px;
+}
+
+.add-btn {
+    background-color: #4285f5;
+    color: white;
+    border: none;
+    font-size: 20px;
+}
