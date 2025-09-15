@@ -5,12 +5,16 @@ import {TodoContext} from "../contexts/TodoContext";
 import {useNavigate} from "react-router";
 import {api} from "../api/Api";
 
+function deleteTodoById(item) {
+    api.delete("/todos/" + item.id)
+}
+
 export function TodoGroup() {
     const {state, dispatch} = useContext(TodoContext)
     const navigate = useNavigate()
 
     function deleteToto(item) {
-        api.delete("/todos/" + item.id)
+        deleteTodoById(item);
         dispatch({
             type: "DELETE_TODO",
             payload: {id: item.id}

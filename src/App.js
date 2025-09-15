@@ -53,11 +53,15 @@ const routes = createBrowserRouter([
     }
 ]);
 
+function loadTodos() {
+    return api.get("/todos")
+        .then(response => response.data);
+}
+
 function App() {
     const [state, dispatch] = useReducer(todoReducer, []);
     useEffect(() => {
-        api.get("/todos")
-            .then(response => response.data)
+        loadTodos()
             .then(todos => dispatch({type: "LOAD_TODOS", payload: todos}))
     }, [dispatch])
     return (
