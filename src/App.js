@@ -7,6 +7,7 @@ import {ErrorPage} from "./pages/ErrorPage";
 import {HomePage} from "./pages/HomePage";
 import {TodoDetailPage} from "./pages/TodoDetailPage";
 import {DoneListPage} from "./pages/DoneListPage";
+import {AboutUsPage} from "./pages/AboutUsPage";
 
 export const initState = [
     {id: 1, text: "This is the first thing I need to do", done: false},
@@ -14,7 +15,7 @@ export const initState = [
 ];
 
 function DefaultLayout() {
-    return <div>
+    return <div className="nav-container">
         <header>
             <nav>
                 <ul>
@@ -28,12 +29,6 @@ function DefaultLayout() {
         <main>
             <Outlet/>
         </main>
-    </div>
-}
-
-function AboutUsPage() {
-    return <div>
-        <h2>location: F17 Group4</h2>
     </div>
 }
 
