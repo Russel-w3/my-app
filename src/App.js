@@ -9,6 +9,7 @@ import {DoneListPage} from "./pages/DoneListPage";
 import {AboutUsPage} from "./pages/AboutUsPage";
 import {TodoDetailPage} from "./pages/TodoDetailPage";
 import {api} from "./api/Api";
+import {useTodoService} from "./useTodoService";
 
 function DefaultLayout() {
     return <div className="nav-container">
@@ -53,13 +54,9 @@ const routes = createBrowserRouter([
     }
 ]);
 
-function loadTodos() {
-    return api.get("/todos")
-        .then(response => response.data);
-}
-
 function App() {
     const [state, dispatch] = useReducer(todoReducer, []);
+    const {loadTodos} = useTodoService();
     useEffect(() => {
         loadTodos()
             .then(todos => dispatch({type: "LOAD_TODOS", payload: todos}))

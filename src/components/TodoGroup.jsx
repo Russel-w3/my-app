@@ -3,15 +3,14 @@ import {TodoItem} from "./TodoItem";
 
 import {TodoContext} from "../contexts/TodoContext";
 import {useNavigate} from "react-router";
-import {api} from "../api/Api";
+import {useTodoService} from "../useTodoService";
 
-function deleteTodoById(item) {
-    api.delete("/todos/" + item.id)
-}
 
 export function TodoGroup() {
     const {state, dispatch} = useContext(TodoContext)
     const navigate = useNavigate()
+    const {deleteTodoById} = useTodoService();
+
 
     function deleteToto(item) {
         deleteTodoById(item);

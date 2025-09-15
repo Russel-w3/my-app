@@ -1,15 +1,13 @@
 import {useState, useContext} from "react";
 import {TodoContext} from "../contexts/TodoContext";
-import {api} from "../api/Api";
+import {useTodoService} from "../useTodoService";
 
-function createTodo(input) {
-    return api.post("/todos", {text: input.trim(), done: false})
-        .then(res => res.data);
-}
+
 
 export function TodoItemGenerator() {
     const [input, setInput] = useState("");
     const {dispatch} = useContext(TodoContext);
+    const {createTodo} = useTodoService();
 
     function handleAdd() {
         if (input.trim() === "") return;
