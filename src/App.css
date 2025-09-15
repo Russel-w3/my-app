@@ -35,6 +35,15 @@
     font-size: 11px;
 }
 
+.todo-row .todo-detail-button {
+    cursor: pointer;
+    width: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
+}
+
 .todo-empty {
     margin-top: 5px;
     font-size: 11px;
