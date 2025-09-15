@@ -7,7 +7,8 @@ import {ErrorPage} from "./pages/ErrorPage";
 import {HomePage} from "./pages/HomePage";
 import {DoneListPage} from "./pages/DoneListPage";
 import {AboutUsPage} from "./pages/AboutUsPage";
-import axios from "axios";
+import {TodoDetailPage} from "./pages/TodoDetailPage";
+import {api} from "./api/Api";
 
 function DefaultLayout() {
     return <div className="nav-container">
@@ -43,16 +44,14 @@ const routes = createBrowserRouter([
             {
                 path: "/about",
                 element: <AboutUsPage/>
+            },
+            {
+                path:"/todos/:id",
+                element:<TodoDetailPage/>
             }
         ]
     }
 ]);
-
-const api = axios.create({
-    baseURL: 'https://68c7ac8f5d8d9f51473287cb.mockapi.io',
-    headers: {'Content-Type': 'application/json'},
-    timeout: 10_000
-})
 
 function App() {
     const [state, dispatch] = useReducer(todoReducer, []);
@@ -60,7 +59,7 @@ function App() {
         api.get("/todos")
             .then(response => response.data)
             .then(todos => dispatch({type: "LOAD_TODOS", payload: todos}))
-    }, [])
+    }, [dispatch])
     return (
         <div>
             <TodoContext1 value={{state, dispatch}}>
