@@ -2,9 +2,9 @@ import {useReducer} from "react";
 import "./App.css"
 import {todoReducer} from "./reducers/TodoReducer";
 import {TodoContext as TodoContext1} from "./contexts/TodoContext";
-import {MultipleTodo} from "./components/MultipleTodo";
 import {createBrowserRouter, NavLink, Outlet, RouterProvider} from "react-router";
 import {ErrorPage} from "./components/ErrorPage";
+import {HomePage} from "./components/HomePage";
 
 export const initState = [
     {id: 1, text: "This is the first thing I need to do", done: false},
@@ -34,7 +34,7 @@ const routes = createBrowserRouter([
         children: [
             {
                 path: "/",
-                element: <MultipleTodo/>
+                element: <HomePage />
             }
         ]
     }
