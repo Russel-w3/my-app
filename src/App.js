@@ -21,12 +21,19 @@ function DefaultLayout() {
                     <li><NavLink to={"/"}>Home</NavLink></li>
                     <li><NavLink to={"/todos/1"}>ID 1</NavLink></li>
                     <li><NavLink to={"done"}>Done</NavLink></li>
+                    <li><NavLink to={"about"}>About us</NavLink></li>
                 </ul>
             </nav>
         </header>
         <main>
             <Outlet/>
         </main>
+    </div>
+}
+
+function AboutUsPage() {
+    return <div>
+        <h2>location: F17 Group4</h2>
     </div>
 }
 
@@ -47,6 +54,10 @@ const routes = createBrowserRouter([
             {
                 path: "/done",
                 element: <DoneListPage/>
+            },
+            {
+                path: "/about",
+                element: <AboutUsPage/>
             }
         ]
     }
