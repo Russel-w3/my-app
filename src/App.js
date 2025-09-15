@@ -1,18 +1,13 @@
-import {useReducer} from "react";
+import {useEffect, useReducer} from "react";
 import "./App.css"
 import {todoReducer} from "./reducers/TodoReducer";
 import {TodoContext as TodoContext1} from "./contexts/TodoContext";
 import {createBrowserRouter, NavLink, Outlet, RouterProvider} from "react-router";
 import {ErrorPage} from "./pages/ErrorPage";
 import {HomePage} from "./pages/HomePage";
-import {TodoDetailPage} from "./pages/TodoDetailPage";
 import {DoneListPage} from "./pages/DoneListPage";
 import {AboutUsPage} from "./pages/AboutUsPage";
-
-export const initState = [
-    {id: 1, text: "This is the first thing I need to do", done: false},
-    {id: 2, text: "This is the second thing I need to do", done: false},
-];
+import axios from "axios";
 
 function DefaultLayout() {
     return <div className="nav-container">
@@ -53,8 +48,19 @@ const routes = createBrowserRouter([
     }
 ]);
 
+const api = axios.create({
+    baseURL: 'https://68c7ac8f5d8d9f51473287cb.mockapi.io',
+    headers: {'Content-Type': 'application/json'},
+    timeout: 10_000
+})
+
 function App() {
-    const [state, dispatch] = useReducer(todoReducer, initState);
+    const [state, dispatch] = useReducer(todoReducer, []);
+    useEffect(() => {
+        api.get("/todos")
+            .then(response => response.data)
+            .then(todos => dispatch({type: "LOAD_TODOS", payload: todos}))
+    }, [])
     return (
         <div>
             <TodoContext1 value={{state, dispatch}}>
