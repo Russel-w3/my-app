@@ -6,7 +6,7 @@ export function DoneListPage() {
     const {state} = useContext(TodoContext);
     const doneTodos = state.filter((todo) => todo.done);
     return (
-        <div>
+        <div className="done-page">
             <h2>done List</h2>
             {doneTodos.map((todo) => (
                 <div key={todo.id} className="todo-item">

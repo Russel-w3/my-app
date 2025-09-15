@@ -9,10 +9,10 @@ export function TodoDetailPage() {
     const todo = state.filter((todo) => todo.id === parseInt(id))
 
     if (todo.length === 0) {
-        return <div>Not Found</div>
+        return <div className="not-found">Not Found</div>
     }
 
-    return <div>
+    return <div className="todo-detail">
         <TodoItem todo={todo[0]} index={id}/>
     </div>
 }
