@@ -20,7 +20,6 @@ function DefaultLayout() {
             <nav>
                 <ul>
                     <li><NavLink to={"/"}>Home</NavLink></li>
-                    <li><NavLink to={"/todos/1"}>ID 1</NavLink></li>
                     <li><NavLink to={"done"}>Done</NavLink></li>
                     <li><NavLink to={"about"}>About us</NavLink></li>
                 </ul>
@@ -41,10 +40,6 @@ const routes = createBrowserRouter([
             {
                 path: "/",
                 element: <HomePage/>
-            },
-            {
-                path: "/todos/:id",
-                element: <TodoDetailPage/>
             },
             {
                 path: "/done",
