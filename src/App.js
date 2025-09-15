@@ -6,6 +6,7 @@ import {createBrowserRouter, NavLink, Outlet, RouterProvider} from "react-router
 import {ErrorPage} from "./pages/ErrorPage";
 import {HomePage} from "./pages/HomePage";
 import {TodoDetailPage} from "./pages/TodoDetailPage";
+import {DoneListPage} from "./pages/DoneListPage";
 
 export const initState = [
     {id: 1, text: "This is the first thing I need to do", done: false},
@@ -19,6 +20,7 @@ function DefaultLayout() {
                 <ul>
                     <li><NavLink to={"/"}>Home</NavLink></li>
                     <li><NavLink to={"/todos/1"}>ID 1</NavLink></li>
+                    <li><NavLink to={"done"}>Done</NavLink></li>
                 </ul>
             </nav>
         </header>
@@ -41,6 +43,10 @@ const routes = createBrowserRouter([
             {
                 path: "/todos/:id",
                 element: <TodoDetailPage/>
+            },
+            {
+                path: "/done",
+                element: <DoneListPage/>
             }
         ]
     }
