@@ -1,22 +1,22 @@
 import {useReducer} from "react";
-import './App.css';
-import {TodoContext} from "./contexts/TodoContext";
+import "./App.css"
 import {todoReducer} from "./reducers/TodoReducer";
-import {TodoGroup} from "./components/TodoGroup";
+import {TodoContext as TodoContext1} from "./contexts/TodoContext";
+import {MultipleTodo} from "./components/MultipleTodo";
 
 export const initState = [
-    {id: 1, text: "the first todo", done: false},
-    {id: 2, text: "the second todo", done: true},
+    {id: 1, text: "This is the first thing I need to do", done: false},
+    {id: 2, text: "This is the second thing I need to do", done: false},
 ];
+
 
 function App() {
     const [state, dispatch] = useReducer(todoReducer, initState);
     return (
         <div>
-            <h2>Todo List</h2>
-            <TodoContext.Provider value={{state, dispatch}}>
-                <TodoGroup/>
-            </TodoContext.Provider>
+            <TodoContext1 value={{state, dispatch}}>
+                <MultipleTodo/>
+            </TodoContext1>
         </div>
     );
 }

@@ -1,62 +1,29 @@
-import {useContext, useState} from "react";
-import {TodoContext} from "../contexts/TodoContext";
+import {useContext} from "react";
 import {TodoItem} from "./TodoItem";
+
+import {TodoContext} from "../contexts/TodoContext";
 
 export function TodoGroup() {
     const {state, dispatch} = useContext(TodoContext)
-    const [inputValue, setInputValue] = useState("");
 
-    const handleAdd = () => {
-        if (!inputValue.trim()) return;
-
+    function deleteToto(item) {
         dispatch({
-            type: "ADD_TODO",
-            payload: {text: inputValue}
-        });
-
-        setInputValue("");
-    };
-
-    const handleInputChange = (e) => {
-        setInputValue(e.target.value);
-    };
-
-    if (state.length === 0) {
-        return (
-            <div className="no-todos">
-                Add the things you need to do today...
-                <div className="input-group">
-                    <input
-                        type="text"
-                        value={inputValue}
-                        onChange={handleInputChange}
-                    />
-
-                    <button className="add-btn" onClick={handleAdd}>
-                        add
-                    </button>
-                </div>
-            </div>
-
-        );
+            type: "DELETE_TODO",
+            payload: {id: item.id}
+        })
     }
 
     return <div>
-        {
-            state.map((item, index) => {
-                return <TodoItem todo={item} key={index}/>
-            })
-        }
-        <div className="input-group">
-            <input
-                type="text"
-                value={inputValue}
-                onChange={handleInputChange}
-            />
-
-            <button className="add-btn" onClick={handleAdd}>
-                add
-            </button>
-        </div>
-    </div>
+        <div className={"todo-title"}>Todo List</div>
+        {state.length === 0 ? (
+            <div className="todo-empty">Add the things you need to do today...</div>
+        ) : (
+            state.map((item, index) => (
+                <div className="todo-row" key={index}>
+                    <TodoItem todo={item} index={index}/>
+                    <button type="button" className={"todo-delete-button"} onClick={() => deleteToto(item)}>X</button>
+                </div>
+            ))
+        )}
+    </div>;
 }

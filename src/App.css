@@ -1,59 +1,61 @@
-.todo-parent {
+.todo-item {
+    width: 320px;
+    padding: 1px;
+    border: 1px solid #604444;
+    margin: 0;
+    text-align: center;
+    font-size: 11px;
+    color: black;
+}
+
+.todo-item  .todo-done {
+    text-decoration: line-through;
+}
+
+.todo-title {
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.todo-row {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 10px;
+    margin-top: 5px;
+    justify-content: center;
 }
 
-.todo-item {
-    width: 320px;
-    padding: 16px;
-    border: 1px solid rgba(4, 10, 111, 0.44);
-    margin-top: 10px;
-    text-align: center;
-    box-sizing: border-box;
-}
-
-.todo-item .todo-done {
-    text-decoration: line-through;
-    color: #888;
-}
-
-.delete-btn {
-    border: 1px solid black;
-    font-size: 12px;
-    height: 24px;
-    line-height: 24px;
-    margin-left: 8px;
-    margin-top: 16px;
-}
-
-.input-group input {
-    flex: 1;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
-}
-
-.input-group {
+.todo-row .todo-delete-button {
+    cursor: pointer;
+    width: 15px;
     display: flex;
-    width: 320px;
-    gap: 10px;
-    margin-bottom: 20px;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
 }
 
-.input-group input {
-    width : 320px;
-    padding: 10px;
-    border: 1px solid black;
-    font-size: 12px;
+.todo-empty {
+    margin-top: 5px;
+    font-size: 11px;
+    text-align: center;
 }
 
-.add-btn {
-    background-color: #4285f5;
-    color: white;
+.todo-add{
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.todo-add input {
+    width: 200px;
+}
+
+.todo-add .todo-add-button {
+    cursor: pointer;
     border: none;
-    font-size: 20px;
+    color: white;
+    background-color: #1e8bfc;
+    width:40px;
 }
-

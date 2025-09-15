@@ -1,32 +1,20 @@
 export function todoReducer(state, action) {
+    const id = action.payload.id
     switch (action.type) {
         case "TOGGLE_TODO":
-            /// copy
-            const newState = [...state];
-            const id = action.payload.id;
+            const newState = [...state]
             return newState.map((value) => {
                 if (value.id === id) {
-                    return {
-                        id,
-                        text: value.text,
-                        done: !value.done
-                    };
+                    return {id, text: value.text, done: !value.done}
                 }
-
                 return value
             })
-        case "ADD_TODO":
-            return [
-                ...state,
-                {
-                    id: Date.now(),
-                    text: action.payload.text,
-                    done: false,
-                },
-            ];
         case "DELETE_TODO":
-            return state.filter((item) => item.id !== action.payload.id);
+            return state.filter((value) => value.id !== id);
+        case "ADD_TODO":
+            const newId = state.length > 0 ? Math.max(...state.map(item => item.id)) + 1 : 1;
+            return [...state, {id: newId, text: action.payload.text, done: false}];
         default:
-            return state;
+            return state
     }
 }
