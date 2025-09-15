@@ -33,8 +33,8 @@ export function TodoGroup() {
                 <div className="todo-row" key={index}>
                     <TodoItem todo={item} index={index}/>
                     <button type="button" className={"todo-delete-button"} onClick={() => deleteToto(item)}>X</button>
-                    <button type="button" className={"todo-detail-button"} onClick={() => NavToDetail(item)}>Detail
-                    </button>
+                    <button type="button" className={"todo-detail-button"} onClick={() => NavToDetail(item)}>Detail</button>
+
                 </div>
             ))
         )}
