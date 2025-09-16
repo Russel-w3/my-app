@@ -3,7 +3,8 @@ import {TodoItemGenerator} from "./TodoItemGenerator";
 
 export function MultipleTodo() {
     return <div>
-        <TodoGroup/>
+        <div className={"todo-title"}>Todo List</div>
         <TodoItemGenerator/>
+        <TodoGroup/>
     </div>;
 }
